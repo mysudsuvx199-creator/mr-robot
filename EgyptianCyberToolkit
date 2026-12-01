@@ -1,0 +1,157 @@
+import os
+import sys
+import socket
+import platform
+import subprocess
+import urllib.request
+from datetime import datetime
+
+GREEN = "\033[92m"
+CYAN = "\033[96m"
+RED = "\033[91m"
+RESET = "\033[0m"
+WHITE = "\033[97m"
+
+
+def clear():
+    os.system("clear")
+
+
+def banner():
+    print(GREEN + r"""
+╔════════════════════════════════════════════╗
+║       EGYPTIAN CYBER TOOLKIT            ║
+║         NETWORK & SYSTEM TOOLS          ║
+╚════════════════════════════════════════════╝
+""" + RESET)
+
+
+def system_info():
+    print(CYAN + "\n[ SYSTEM INFORMATION ]" + RESET)
+    print("System      :", platform.system())
+    print("Release     :", platform.release())
+    print("Architecture :", platform.machine())
+    print("Python      :", sys.version.split()[0])
+    print("Device      :", platform.node())
+    print("Time        :", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+
+
+def local_ip():
+    print(CYAN + "\n[ LOCAL NETWORK ]" + RESET)
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("1.1.1.1", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        print("Local IP :", GREEN + ip + RESET)
+    except Exception as e:
+        print(RED + f"Error: {e}" + RESET)
+
+
+def internet_check():
+    print(CYAN + "\n[ INTERNET CONNECTION ]" + RESET)
+    try:
+        urllib.request.urlopen(
+            "https://www.google.com",
+            timeout=5
+        )
+        print(GREEN + "Internet: Connected" + RESET)
+    except Exception:
+        print(RED + "Internet: Offline or unavailable" + RESET)
+
+
+def dns_lookup():
+    print(CYAN + "\n[ DNS LOOKUP ]" + RESET)
+    domain = input("Enter domain (example.com): ").strip()
+
+    if not domain:
+        print(RED + "Domain cannot be empty." + RESET)
+        return
+
+    try:
+        results = socket.getaddrinfo(domain, None)
+        addresses = sorted(set(item[4][0] for item in results))
+
+        print(GREEN + "\nDNS Results:" + RESET)
+        for address in addresses:
+            print(" •", address)
+
+    except socket.gaierror:
+        print(RED + "DNS lookup failed." + RESET)
+    except Exception as e:
+        print(RED + f"Error: {e}" + RESET)
+
+
+def ping_test():
+    print(CYAN + "\n[ CONNECTION TEST ]" + RESET)
+    host = input("Enter hostname: ").strip()
+
+    if not host:
+        print(RED + "Hostname cannot be empty." + RESET)
+        return
+
+    command = ["ping", "-c", "4", host]
+
+    try:
+        subprocess.run(command, timeout=15)
+    except FileNotFoundError:
+        print(RED + "Ping command is not installed." + RESET)
+    except subprocess.TimeoutExpired:
+        print(RED + "Ping timed out." + RESET)
+    except Exception as e:
+        print(RED + f"Error: {e}" + RESET)
+
+
+def hostname_info():
+    print(CYAN + "\n[ HOSTNAME ]" + RESET)
+    print("Hostname:", socket.gethostname())
+
+    try:
+        print("IP:", socket.gethostbyname(socket.gethostname()))
+    except Exception:
+        print("IP: Unavailable")
+
+
+def menu():
+    while True:
+        clear()
+        banner()
+
+        print(WHITE + """
+ [1] System Information
+ [2] Local IP Address
+ [3] Internet Connection Test
+ [4] DNS Lookup
+ [5] Ping Test
+ [6] Hostname Information
+ [0] Exit
+""" + RESET)
+
+        choice = input(GREEN + "\nToolkit > " + RESET).strip()
+
+        if choice == "1":
+            system_info()
+        elif choice == "2":
+            local_ip()
+        elif choice == "3":
+            internet_check()
+        elif choice == "4":
+            dns_lookup()
+        elif choice == "5":
+            ping_test()
+        elif choice == "6":
+            hostname_info()
+        elif choice == "0":
+            print(GREEN + "\nToolkit closed." + RESET)
+            break
+        else:
+            print(RED + "Invalid option." + RESET)
+
+        input("\nPress Enter to return to menu...")
+
+
+if __name__ == "__main__":
+    try:
+        menu()
+    except KeyboardInterrupt:
+        print("\nExited.")
