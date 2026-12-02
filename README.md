@@ -1,13 +1,15 @@
-# Mr. Robot - Cybersecurity Tools
+# 🇪🇬 EGYPTIAN CYBER TOOLKIT
 
-Welcome to my tools! 
-Here you will find free tools to protect your account.
+### أداة شبكات خفيفة وسريعة للمبتدئين
 
-## Tools
-- Password Checker - Coming Soon
-- Phishing Detector - Coming Soon
+### المميزات
+- System Information
+- Local IP Address
+- Internet Connection Test
+- DNS Lookup
+- Ping Test
+- Hostname Information
 
-## How to use?
-Download the tool and follow the video on my YouTube channel.
-
-Follow Mr. Robot for more security tips!
+### التسطيب - أمر واحد بس
+```bash
+pkg install git -y && git clone https://github.com/aymanalngar-web/egyptian-cyber-toolkit && cd egyptian-cyber-toolkit && bash install.sh
