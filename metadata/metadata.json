@@ -1,0 +1,14 @@
+{
+  "name": "EGYPTIAN CYBER TOOLKIT",
+  "description": "اداة شبكات خفيفة وسريعة للمبتدئين",
+  "author": "aymanalngar-web",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "toolkit.py",
+      "description": "System Info, IP, Ping, DNS Lookup",
+      "install_command": "pkg install python -y && python toolkit.py",
+      "file": "toolkit.py"
+    }
+  ]
+} 
